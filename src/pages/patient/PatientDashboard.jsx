@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import { patientAPI } from "../../services/api"
 import toast from "react-hot-toast"
 import { Calendar, FileText, Pill, DollarSign } from "lucide-react"
@@ -13,6 +14,7 @@ export const PatientDashboard = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [recentAppointments, setRecentAppointments] = useState([])
+  const navigate = useNavigate()
 
   useEffect(() => {
     fetchDashboard()
@@ -110,16 +112,28 @@ export const PatientDashboard = () => {
         <div className="bg-card rounded-lg shadow-lg p-6 border border-border h-fit">
           <h2 className="text-xl font-semibold text-foreground mb-4">Quick Actions</h2>
           <div className="space-y-2">
-            <button className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium">
+            <button 
+              onClick={() => navigate("/patient/book-appointment")}
+              className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium"
+            >
               <Calendar size={20} /> Book Appointment
             </button>
-            <button className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium">
+            <button 
+              onClick={() => navigate("/patient/prescriptions")}
+              className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium"
+            >
               <Pill size={20} /> View Prescriptions
             </button>
-            <button className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium">
+            <button 
+              onClick={() => navigate("/patient/lab-reports")}
+              className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium"
+            >
               <FileText size={20} /> Lab Reports
             </button>
-            <button className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium">
+            <button 
+              onClick={() => navigate("/patient/invoices")}
+              className="w-full flex items-center gap-3 p-3 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition font-medium"
+            >
               <DollarSign size={20} /> View Invoices
             </button>
           </div>
