@@ -53,9 +53,9 @@ export const AvailabilityPage = () => {
   }, [defaultAvailability])
 
   const handleAvailabilityChange = (index, field, value) => {
-    const newAvailability = [...availability]
-    newAvailability[index][field] = value
-    setAvailability(newAvailability)
+    setAvailability((current) =>
+      current.map((slot, slotIndex) => (slotIndex === index ? { ...slot, [field]: value } : slot)),
+    )
   }
 
   const handleSave = async () => {
