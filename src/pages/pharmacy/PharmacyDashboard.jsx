@@ -69,8 +69,16 @@ export const PharmacyDashboard = () => {
   )
 
   const dispensedToday = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10)
-    return history.filter((record) => (record.dispensed_at || "").startsWith(today)).length
+    const today = new Date()
+    return history.filter((record) => {
+      const dispensedAt = new Date(record.dispensed_at)
+      return (
+        !Number.isNaN(dispensedAt.getTime()) &&
+        dispensedAt.getFullYear() === today.getFullYear() &&
+        dispensedAt.getMonth() === today.getMonth() &&
+        dispensedAt.getDate() === today.getDate()
+      )
+    }).length
   }, [history])
 
   const statsData = [
