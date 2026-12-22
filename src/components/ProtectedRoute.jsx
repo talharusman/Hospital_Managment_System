@@ -16,7 +16,7 @@ export const ProtectedRoute = ({ children, allowedRoles = [] }) => {
     return <Navigate to="/login" replace state={{ from: location }} />
   }
 
-  if (allowedRoles.length > 0 && role && !allowedRoles.includes(role)) {
+  if (allowedRoles.length > 0 && !allowedRoles.includes(role)) {
     return <Navigate to="/unauthorized" replace />
   }
 
