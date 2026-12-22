@@ -162,6 +162,12 @@ A comprehensive, full-stack Hospital Management System built with **Next.js** (R
    Backend runs on `http://localhost:5000`
 
 7. **Start the frontend development server**
+
+   If the backend is not running at `http://localhost:5000`, create a `.env.local` file in the repository root and set its API URL:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:5000/api
+   ```
+
    ```bash
    npm run dev
    ```

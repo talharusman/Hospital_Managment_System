@@ -8,7 +8,7 @@ import { labAPI } from "../../services/api"
 import { LoadingSpinner } from "../../components/LoadingSpinner"
 import { ErrorAlert } from "../../components/ErrorAlert"
 
-const API_ORIGIN = (process.env.REACT_APP_API_URL || "http://localhost:5000/api").replace(/\/api$/, "")
+const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/api$/, "")
 
 const normalizeStatus = (value) => value?.toString().toLowerCase().replace(/_/g, "-").replace(/\s+/g, "-")
 
