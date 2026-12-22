@@ -50,15 +50,23 @@ export const BookAppointmentPage = () => {
   const { doctorId, date } = formData
 
   useEffect(() => {
+    let isCurrentRequest = true
+
     if (!doctorId || !date) {
       setAvailableSlots([])
-      return
+      setLoadingSlots(false)
+      return () => {
+        isCurrentRequest = false
+      }
     }
 
     const fetchAvailability = async () => {
+      setAvailableSlots([])
       setLoadingSlots(true)
       try {
         const response = await patientAPI.getDoctorAvailability(doctorId, date)
+        if (!isCurrentRequest) return
+
         const slots = response.data?.slots || []
         setAvailableSlots(slots)
 
@@ -66,15 +74,22 @@ export const BookAppointmentPage = () => {
           setFormData((previous) => ({ ...previous, time: "" }))
         }
       } catch (error) {
+        if (!isCurrentRequest) return
+
         console.error("[patient] Failed to load availability", error)
         toast.error(error.response?.data?.message || "Failed to load availability")
         setAvailableSlots([])
       } finally {
-        setLoadingSlots(false)
+        if (isCurrentRequest) {
+          setLoadingSlots(false)
+        }
       }
     }
 
     fetchAvailability()
+    return () => {
+      isCurrentRequest = false
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [doctorId, date])
 
@@ -125,6 +140,7 @@ export const BookAppointmentPage = () => {
   const handleDoctorChange = (event) => {
     const selectedDoctorId = event.target.value
     const matchedDoctor = doctors.find((doctor) => String(doctor.id) === String(selectedDoctorId))
+    setAvailableSlots([])
     setFormData((previous) => ({
       ...previous,
       doctorId: selectedDoctorId,
@@ -135,6 +151,7 @@ export const BookAppointmentPage = () => {
 
   const handleDateChange = (event) => {
     const selectedDate = event.target.value
+    setAvailableSlots([])
     setFormData((previous) => ({ ...previous, date: selectedDate }))
   }
 
