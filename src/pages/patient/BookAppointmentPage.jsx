@@ -7,6 +7,15 @@ import { Calendar, Clock, FileText, Loader2, Stethoscope, Check, Building2, User
 import { PageContainer } from "../../components/PageContainer"
 import { DashboardCard } from "../../components/DashboardCard"
 
+const getLocalDateString = () => {
+  const today = new Date()
+  const year = today.getFullYear()
+  const month = String(today.getMonth() + 1).padStart(2, "0")
+  const day = String(today.getDate()).padStart(2, "0")
+
+  return `${year}-${month}-${day}`
+}
+
 export const BookAppointmentPage = () => {
   const [formData, setFormData] = useState({
     doctorId: "",
@@ -284,7 +293,7 @@ export const BookAppointmentPage = () => {
                   type="date"
                   value={formData.date}
                   onChange={handleDateChange}
-                  min={new Date().toISOString().split("T")[0]}
+                  min={getLocalDateString()}
                   required
                   className="w-full rounded-2xl border border-border/60 bg-background/90 px-4 py-3 text-sm text-foreground shadow-sm transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20"
                 />
